@@ -1,0 +1,21 @@
+{
+  "adset_id": "23851234567890",
+  "adset_name": "Remarketing - Abandono de Carrinho",
+  "action": "INCREASE_BUDGET",
+  "confidence_score": 0.95,
+  "reasoning": "🚀 Performance EXCELENTE!\n\nROAS D1 previsto: 3.68x com 25 conversões.\nPerformance estável e acima do limiar de 3.5x.\n\n💰 Recomendação: Aumentar orçamento em 70%\nNovo orçamento sugerido: $340.00/dia\n\nRationale: ROAS forte indica eficiência. Mais budget = mais conversões rentáveis.",
+  "suggested_values": {
+    "current_budget": 200.0,
+    "new_budget": 340.0,
+    "change_percentage": 70,
+    "absolute_change": 140.0
+  },
+  "agent_source": "BudgetAgent",
+  "current_metrics": {
+    "roas": 3.5,
+    "predicted_roas": 3.68,
+    "conversions": 25,
+    "spend": 189.50,
+    "budget": 200.0
+  }
+}

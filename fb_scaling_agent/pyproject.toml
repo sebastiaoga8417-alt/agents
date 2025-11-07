@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "fb-scaling-agent"
+version = "0.1.0"
+description = "Sistema inteligente de otimização de campanhas do Facebook Ads usando arquitetura multi-agente"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.109.0"
+uvicorn = {extras = ["standard"], version = "^0.27.0"}
+redis = "^5.0.1"
+pydantic = "^2.5.3"
+pydantic-settings = "^2.1.0"
+facebook-business = "^19.0.0"
+scikit-learn = "^1.4.0"
+lightgbm = "^4.3.0"
+rich = "^13.7.0"
+python-dotenv = "^1.0.0"
+httpx = "^0.26.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.4"
+black = "^24.1.1"
+mypy = "^1.8.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
