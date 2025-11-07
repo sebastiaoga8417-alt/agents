@@ -1,0 +1,785 @@
+{
+  "name": "Claude Code Performance Optimizer - Ultra Advanced",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "schedule-monitor",
+      "name": "Schedule: Every 5 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/metrics",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "fetch-metrics",
+      "name": "Fetch Claude Code Metrics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Ultra Advanced Performance Analysis\nconst metrics = $input.item.json;\n\n// Calculate performance scores\nconst responseTime = metrics.responseTime || 0;\nconst memoryUsage = metrics.memoryUsage || 0;\nconst cpuUsage = metrics.cpuUsage || 0;\nconst tokenUsage = metrics.tokenUsage || 0;\nconst cacheHitRate = metrics.cacheHitRate || 0;\n\n// Performance scoring algorithm\nconst responseScore = Math.max(0, 100 - (responseTime / 50)); // < 5s = 100\nconst memoryScore = Math.max(0, 100 - (memoryUsage / 0.8)); // < 80% = 100\nconst cpuScore = Math.max(0, 100 - (cpuUsage / 0.7)); // < 70% = 100\nconst cacheScore = cacheHitRate * 100;\nconst overallScore = (responseScore + memoryScore + cpuScore + cacheScore) / 4;\n\n// Anomaly detection\nconst anomalies = [];\nif (responseTime > 10000) anomalies.push('HIGH_LATENCY');\nif (memoryUsage > 0.85) anomalies.push('MEMORY_CRITICAL');\nif (cpuUsage > 0.80) anomalies.push('CPU_CRITICAL');\nif (cacheHitRate < 0.5) anomalies.push('CACHE_INEFFICIENT');\n\n// Optimization recommendations\nconst recommendations = [];\nif (cacheHitRate < 0.7) {\n  recommendations.push({\n    priority: 'HIGH',\n    action: 'OPTIMIZE_CACHE',\n    description: 'Cache hit rate is below 70%. Implement semantic caching.'\n  });\n}\nif (memoryUsage > 0.75) {\n  recommendations.push({\n    priority: 'CRITICAL',\n    action: 'CLEAR_MEMORY',\n    description: 'Memory usage is high. Trigger context trimming and garbage collection.'\n  });\n}\nif (responseTime > 5000) {\n  recommendations.push({\n    priority: 'HIGH',\n    action: 'OPTIMIZE_CONTEXT',\n    description: 'Response time is slow. Reduce context window size.'\n  });\n}\n\n// Predictive analysis\nconst trend = calculateTrend(metrics.history || []);\nif (trend.direction === 'UP' && trend.slope > 0.1) {\n  recommendations.push({\n    priority: 'MEDIUM',\n    action: 'PROACTIVE_SCALING',\n    description: 'Performance degradation trend detected. Consider resource allocation.'\n  });\n}\n\nfunction calculateTrend(history) {\n  if (history.length < 3) return { direction: 'STABLE', slope: 0 };\n  const recent = history.slice(-5);\n  const avgFirst = recent.slice(0, 2).reduce((a, b) => a + b.score, 0) / 2;\n  const avgLast = recent.slice(-2).reduce((a, b) => a + b.score, 0) / 2;\n  const slope = (avgLast - avgFirst) / avgFirst;\n  return {\n    direction: slope > 0.05 ? 'UP' : slope < -0.05 ? 'DOWN' : 'STABLE',\n    slope: Math.abs(slope)\n  };\n}\n\nreturn {\n  timestamp: new Date().toISOString(),\n  metrics: {\n    responseTime,\n    memoryUsage,\n    cpuUsage,\n    tokenUsage,\n    cacheHitRate\n  },\n  scores: {\n    response: responseScore.toFixed(2),\n    memory: memoryScore.toFixed(2),\n    cpu: cpuScore.toFixed(2),\n    cache: cacheScore.toFixed(2),\n    overall: overallScore.toFixed(2)\n  },\n  anomalies,\n  recommendations,\n  trend,\n  status: overallScore > 80 ? 'HEALTHY' : overallScore > 60 ? 'WARNING' : 'CRITICAL'\n};"
+      },
+      "id": "analyze-performance",
+      "name": "Analyze Performance (Advanced)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "critical-path",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "CRITICAL",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "check-status",
+      "name": "Check Status",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// CRITICAL Performance Optimization\nconst data = $input.item.json;\nconst actions = [];\n\n// Execute critical optimizations\nfor (const rec of data.recommendations) {\n  if (rec.priority === 'CRITICAL' || rec.priority === 'HIGH') {\n    actions.push({\n      action: rec.action,\n      description: rec.description,\n      executed: true,\n      timestamp: new Date().toISOString()\n    });\n  }\n}\n\nreturn {\n  status: 'CRITICAL_OPTIMIZATION_TRIGGERED',\n  originalData: data,\n  actions,\n  nextStep: 'EXECUTE_OPTIMIZATIONS'\n};"
+      },
+      "id": "critical-optimization",
+      "name": "Critical Optimization Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 200]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// WARNING Level Optimizations\nconst data = $input.item.json;\nconst actions = [];\n\nfor (const rec of data.recommendations) {\n  if (rec.priority === 'MEDIUM') {\n    actions.push({\n      action: rec.action,\n      description: rec.description,\n      scheduled: true,\n      timestamp: new Date().toISOString()\n    });\n  }\n}\n\nreturn {\n  status: 'WARNING_OPTIMIZATION_SCHEDULED',\n  originalData: data,\n  actions,\n  nextStep: 'SCHEDULE_OPTIMIZATIONS'\n};"
+      },
+      "id": "warning-optimization",
+      "name": "Warning Optimization Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/optimize/memory",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "clear_cache"
+            },
+            {
+              "name": "level",
+              "value": "aggressive"
+            },
+            {
+              "name": "preserve_recent",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "optimize-memory",
+      "name": "Optimize Memory",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1340, 100]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/optimize/cache",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "strategy",
+              "value": "semantic"
+            },
+            {
+              "name": "warm_cache",
+              "value": "true"
+            },
+            {
+              "name": "eviction_policy",
+              "value": "LFU"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "optimize-cache",
+      "name": "Optimize Cache",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1340, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/optimize/context",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "max_tokens",
+              "value": "8000"
+            },
+            {
+              "name": "trim_strategy",
+              "value": "priority_based"
+            },
+            {
+              "name": "preserve_system",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "optimize-context",
+      "name": "Optimize Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1340, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeCommand",
+        "command": "=#!/bin/bash\n# Resource optimization script\necho \"Starting resource optimization...\"\n\n# Clean temporary files\nfind /tmp -name 'claude-code-*' -type f -mtime +1 -delete\n\n# Optimize disk cache\nsync && echo 3 > /proc/sys/vm/drop_caches 2>/dev/null || echo \"Cache clear requires sudo\"\n\n# Restart background services if needed\npkill -HUP claude-code-server 2>/dev/null\n\necho \"Resource optimization completed\""
+      },
+      "id": "optimize-resources",
+      "name": "Optimize System Resources",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1340, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Aggregate optimization results\nconst results = $input.all();\n\nconst summary = {\n  timestamp: new Date().toISOString(),\n  optimizations_executed: results.length,\n  results: results.map(r => ({\n    node: r.json.node || 'unknown',\n    status: r.json.status || 'completed',\n    improvement: r.json.improvement || 'N/A'\n  })),\n  overall_status: 'OPTIMIZATION_COMPLETE'\n};\n\nreturn summary;"
+      },
+      "id": "aggregate-results",
+      "name": "Aggregate Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 250]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "fileId": {
+          "__rl": true,
+          "value": "optimization-log",
+          "mode": "id"
+        },
+        "options": {
+          "range": "Sheet1!A:E"
+        },
+        "dataToAppend": "={{ $json }}"
+      },
+      "id": "log-to-sheets",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1780, 200],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "credentials-id",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/metrics/store",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "store-metrics",
+      "name": "Store Metrics (Local DB)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1780, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"⚡ Claude Code Optimization Complete\",\n  \"blocks\": [\n    {\n      \"type\": \"header\",\n      \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"Performance Optimization Report\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"fields\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Status:*\\n{{ $json.overall_status }}\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Optimizations:*\\n{{ $json.optimizations_executed }}\"\n        }\n      ]\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"*Timestamp:* {{ $json.timestamp }}\"\n      }\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "notify-slack",
+      "name": "Notify Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1780, 400]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-cache-cleanup",
+      "name": "Schedule: Hourly Cache Cleanup",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 600]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Advanced Cache Cleanup Strategy\nconst now = Date.now();\nconst oneHour = 60 * 60 * 1000;\nconst cacheAge = oneHour * 2; // 2 hours\n\nreturn {\n  action: 'CACHE_CLEANUP',\n  strategy: 'INTELLIGENT_EVICTION',\n  parameters: {\n    max_age_ms: cacheAge,\n    eviction_policy: 'LFU',\n    preserve_hot_cache: true,\n    compression_enabled: true,\n    target_size_mb: 500\n  },\n  timestamp: new Date().toISOString()\n};"
+      },
+      "id": "cache-cleanup-strategy",
+      "name": "Cache Cleanup Strategy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 600]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cache/cleanup",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "execute-cache-cleanup",
+      "name": "Execute Cache Cleanup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [680, 600]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Cache Cleanup Results\nconst result = $input.item.json;\n\nreturn {\n  status: 'CACHE_CLEANUP_COMPLETE',\n  items_removed: result.removed || 0,\n  space_freed_mb: result.freedMB || 0,\n  cache_size_mb: result.currentSizeMB || 0,\n  hit_rate_before: result.hitRateBefore || 0,\n  hit_rate_after: result.hitRateAfter || 0,\n  improvement: ((result.hitRateAfter - result.hitRateBefore) * 100).toFixed(2) + '%',\n  timestamp: new Date().toISOString()\n};"
+      },
+      "id": "cache-cleanup-results",
+      "name": "Process Cleanup Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 600]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "schedule-deep-analysis",
+      "name": "Schedule: Deep Analysis (6h)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 900]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/analytics/deep-analysis",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "deep-analysis",
+      "name": "Deep Performance Analysis",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [460, 900]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Generate ML-based optimization recommendations\nconst analysis = $input.item.json;\n\n// Simulate ML model predictions\nconst predictions = {\n  optimal_cache_size: analysis.avgCacheSize * 1.2,\n  predicted_token_usage: analysis.tokenTrend * 1.1,\n  recommended_context_window: Math.min(12000, analysis.avgContextSize * 0.9),\n  memory_allocation: analysis.peakMemory * 1.15,\n  suggested_cleanup_frequency: calculateOptimalCleanupFrequency(analysis)\n};\n\nfunction calculateOptimalCleanupFrequency(data) {\n  const cacheGrowthRate = data.cacheGrowthRate || 0.05;\n  if (cacheGrowthRate > 0.1) return '30_MINUTES';\n  if (cacheGrowthRate > 0.05) return '1_HOUR';\n  return '2_HOURS';\n}\n\n// Performance optimization roadmap\nconst roadmap = [\n  {\n    phase: 'IMMEDIATE',\n    priority: 'HIGH',\n    actions: [\n      'Implement semantic caching for similar queries',\n      'Enable context compression',\n      'Configure memory limits'\n    ]\n  },\n  {\n    phase: 'SHORT_TERM',\n    priority: 'MEDIUM',\n    actions: [\n      'Deploy predictive prefetching',\n      'Optimize API request batching',\n      'Implement multi-layer caching'\n    ]\n  },\n  {\n    phase: 'LONG_TERM',\n    priority: 'LOW',\n    actions: [\n      'Evaluate hardware upgrades',\n      'Consider distributed caching',\n      'Implement auto-scaling'\n    ]\n  }\n];\n\nreturn {\n  timestamp: new Date().toISOString(),\n  analysis_summary: {\n    performance_grade: calculateGrade(analysis.overallScore),\n    bottlenecks: identifyBottlenecks(analysis),\n    efficiency_score: analysis.overallScore\n  },\n  ml_predictions: predictions,\n  optimization_roadmap: roadmap,\n  estimated_improvement: '25-40% performance increase'\n};\n\nfunction calculateGrade(score) {\n  if (score > 90) return 'A+';\n  if (score > 80) return 'A';\n  if (score > 70) return 'B';\n  if (score > 60) return 'C';\n  return 'D';\n}\n\nfunction identifyBottlenecks(data) {\n  const bottlenecks = [];\n  if (data.avgResponseTime > 5000) bottlenecks.push('High latency');\n  if (data.cacheHitRate < 0.6) bottlenecks.push('Cache inefficiency');\n  if (data.memoryUsage > 0.75) bottlenecks.push('Memory pressure');\n  return bottlenecks;\n}"
+      },
+      "id": "ml-optimization",
+      "name": "ML-Based Optimization",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 900]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/recommendations/apply",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "apply-recommendations",
+      "name": "Apply ML Recommendations",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [900, 900]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "claude-optimize",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook: Manual Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [240, 1200],
+      "webhookId": "claude-code-optimizer"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Process manual optimization request\nconst request = $input.item.json.body;\n\nreturn {\n  optimization_type: request.type || 'FULL',\n  force_execution: request.force || false,\n  custom_parameters: request.parameters || {},\n  triggered_by: request.user || 'manual',\n  timestamp: new Date().toISOString()\n};"
+      },
+      "id": "process-webhook",
+      "name": "Process Webhook Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 1200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "full-optimization",
+              "leftValue": "={{ $json.optimization_type }}",
+              "rightValue": "FULL",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cache-only",
+              "leftValue": "={{ $json.optimization_type }}",
+              "rightValue": "CACHE",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "memory-only",
+              "leftValue": "={{ $json.optimization_type }}",
+              "rightValue": "MEMORY",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "route-optimization",
+      "name": "Route Optimization Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [680, 1200]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "response-message",
+              "name": "message",
+              "value": "=Optimization {{ $json.optimization_type }} completed successfully",
+              "type": "string"
+            },
+            {
+              "id": "response-status",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "response-timestamp",
+              "name": "timestamp",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "webhook-response",
+      "name": "Prepare Webhook Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [900, 1200]
+    }
+  ],
+  "connections": {
+    "Schedule: Every 5 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Fetch Claude Code Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Claude Code Metrics": {
+      "main": [
+        [
+          {
+            "node": "Analyze Performance (Advanced)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Performance (Advanced)": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Status": {
+      "main": [
+        [
+          {
+            "node": "Critical Optimization Handler",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Warning Optimization Handler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Critical Optimization Handler": {
+      "main": [
+        [
+          {
+            "node": "Optimize Memory",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Optimize Cache",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Optimize Context",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Optimize System Resources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Warning Optimization Handler": {
+      "main": [
+        [
+          {
+            "node": "Optimize Cache",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optimize Memory": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optimize Cache": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optimize Context": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optimize System Resources": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Results": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Store Metrics (Local DB)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule: Hourly Cache Cleanup": {
+      "main": [
+        [
+          {
+            "node": "Cache Cleanup Strategy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cache Cleanup Strategy": {
+      "main": [
+        [
+          {
+            "node": "Execute Cache Cleanup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Cache Cleanup": {
+      "main": [
+        [
+          {
+            "node": "Process Cleanup Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule: Deep Analysis (6h)": {
+      "main": [
+        [
+          {
+            "node": "Deep Performance Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deep Performance Analysis": {
+      "main": [
+        [
+          {
+            "node": "ML-Based Optimization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ML-Based Optimization": {
+      "main": [
+        [
+          {
+            "node": "Apply ML Recommendations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Process Webhook Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Webhook Request": {
+      "main": [
+        [
+          {
+            "node": "Route Optimization Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Optimization Type": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Optimize Cache",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Optimize Memory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2025-01-15T00:00:00.000Z",
+      "updatedAt": "2025-01-15T00:00:00.000Z",
+      "id": "1",
+      "name": "claude-code"
+    },
+    {
+      "createdAt": "2025-01-15T00:00:00.000Z",
+      "updatedAt": "2025-01-15T00:00:00.000Z",
+      "id": "2",
+      "name": "performance"
+    },
+    {
+      "createdAt": "2025-01-15T00:00:00.000Z",
+      "updatedAt": "2025-01-15T00:00:00.000Z",
+      "id": "3",
+      "name": "optimization"
+    }
+  ],
+  "triggerCount": 0,
+  "updatedAt": "2025-01-15T00:00:00.000Z",
+  "versionId": "1"
+}

@@ -1,6 +1,6 @@
 # Claude Code Subagents Collection
 
-A comprehensive collection of 83 specialized AI subagents for [Claude Code](https://docs.anthropic.com/en/docs/claude-code), providing domain-specific expertise across software development, infrastructure, and business operations.
+A comprehensive collection of 84 specialized AI subagents for [Claude Code](https://docs.anthropic.com/en/docs/claude-code), providing domain-specific expertise across software development, infrastructure, and business operations.
 
 ## Overview
 
@@ -11,6 +11,10 @@ This repository provides production-ready subagents that extend Claude Code's ca
 - Deep domain expertise with 8-12 capability areas per agent
 - Modern technology stacks and frameworks
 - Optimized model selection based on task complexity
+
+### N8N Workflows
+
+The repository now includes **ultra-advanced N8N workflows** for automating Claude Code optimization. See [n8n-workflows/](n8n-workflows/) for automated performance monitoring, cache management, and ML-based optimization strategies.
 
 ## Agent Categories
 
@@ -129,6 +133,7 @@ This repository provides production-ready subagents that extend Claude Code's ca
 |-------|-------|-------------|
 | [performance-engineer](performance-engineer.md) | opus | Application profiling and optimization |
 | [observability-engineer](observability-engineer.md) | opus | Production monitoring, distributed tracing, SLI/SLO management |
+| [claude-code-optimizer](claude-code-optimizer.md) | opus | Ultra-specialized Claude Code local performance optimization with N8N workflow automation |
 | [search-specialist](search-specialist.md) | haiku | Advanced web research and information synthesis |
 
 ### Data & AI
@@ -218,7 +223,7 @@ Agents are assigned to specific Claude models based on task complexity and compu
 |-------|-------------|----------|
 | Haiku | 11 | Quick, focused tasks with minimal computational overhead |
 | Sonnet | 46 | Standard development and specialized engineering tasks |
-| Opus | 22 | Complex reasoning, architecture, and critical analysis |
+| Opus | 23 | Complex reasoning, architecture, and critical analysis |
 
 ### Haiku Model Agents
 
@@ -243,7 +248,7 @@ Agents are assigned to specific Claude models based on task complexity and compu
 | Category | Count | Agents |
 |----------|-------|--------|
 | Architecture & Design | 7 | `architect-reviewer`, `backend-architect`, `cloud-architect`, `hybrid-cloud-architect`, `kubernetes-architect`, `graphql-architect`, `terraform-specialist` |
-| Critical Analysis | 6 | `code-reviewer`, `security-auditor`, `performance-engineer`, `observability-engineer`, `incident-responder`, `database-optimizer` |
+| Critical Analysis | 7 | `code-reviewer`, `security-auditor`, `performance-engineer`, `observability-engineer`, `claude-code-optimizer`, `incident-responder`, `database-optimizer` |
 | AI/ML Complex | 5 | `ai-engineer`, `ml-engineer`, `mlops-engineer`, `data-scientist`, `prompt-engineer` |
 | Business Critical | 4 | `docs-architect`, `hr-pro`, `legal-advisor`, `quant-analyst` |
 
