@@ -1,0 +1,248 @@
+/* Commander Dashboard - Custom Styling */
+
+/* Remove Streamlit branding and menu */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Dark theme color scheme */
+:root {
+    --primary-bg: #0e1117;
+    --secondary-bg: #1a1d24;
+    --accent-color: #00d9ff;
+    --success-color: #00ff88;
+    --warning-color: #ffaa00;
+    --danger-color: #ff4444;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+}
+
+/* Main container */
+.main {
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+}
+
+/* Section containers */
+section[data-testid="stSidebar"] {
+    background-color: var(--secondary-bg);
+    border-right: 2px solid var(--accent-color);
+}
+
+/* Headers */
+h1, h2, h3 {
+    color: var(--accent-color);
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 2px solid var(--accent-color);
+    margin-bottom: 30px;
+}
+
+/* Dataframe styling */
+div[data-testid="stDataFrame"] {
+    background-color: var(--secondary-bg);
+    border-radius: 8px;
+    border: 1px solid var(--accent-color);
+    padding: 10px;
+}
+
+/* Make dataframe tables dark */
+table {
+    background-color: var(--secondary-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+th {
+    background-color: #2a2e38 !important;
+    color: var(--accent-color) !important;
+    font-weight: bold !important;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+td {
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid #2a2e38 !important;
+}
+
+/* Row hover effect */
+tr:hover td {
+    background-color: #252932 !important;
+}
+
+/* Buttons */
+button[kind="primary"], button[kind="secondary"] {
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button[kind="primary"]:hover {
+    background-color: var(--success-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 217, 255, 0.4);
+}
+
+/* Sidebar controls */
+.sidebar .sidebar-content {
+    background-color: var(--secondary-bg);
+}
+
+/* Input fields */
+input, select, textarea {
+    background-color: var(--secondary-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--accent-color) !important;
+    border-radius: 4px !important;
+    padding: 8px !important;
+}
+
+/* Metrics/Stats cards */
+div[data-testid="stMetric"] {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--accent-color);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Tabs */
+button[data-baseweb="tab"] {
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* Status indicators */
+.status-active {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.status-paused {
+    color: var(--warning-color);
+    font-weight: bold;
+}
+
+.status-error {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+/* Log container */
+.log-container {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    padding: 15px;
+    max-height: 600px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+}
+
+.log-entry {
+    padding: 8px;
+    margin: 4px 0;
+    border-left: 3px solid var(--accent-color);
+    background-color: rgba(0, 217, 255, 0.05);
+}
+
+.log-entry.success {
+    border-left-color: var(--success-color);
+    background-color: rgba(0, 255, 136, 0.05);
+}
+
+.log-entry.warning {
+    border-left-color: var(--warning-color);
+    background-color: rgba(255, 170, 0, 0.05);
+}
+
+.log-entry.error {
+    border-left-color: var(--danger-color);
+    background-color: rgba(255, 68, 68, 0.05);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--success-color);
+}
+
+/* Success/Warning/Error messages */
+div[data-testid="stAlert"] {
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="success"] {
+    border-left-color: var(--success-color);
+    background-color: rgba(0, 255, 136, 0.1);
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="warning"] {
+    border-left-color: var(--warning-color);
+    background-color: rgba(255, 170, 0, 0.1);
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="error"] {
+    border-left-color: var(--danger-color);
+    background-color: rgba(255, 68, 68, 0.1);
+}
+
+/* Animation for loading */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
